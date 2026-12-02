@@ -271,14 +271,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-title,
   .hero-copy,
-  .page-transition,
-  .loading-mark,
-  .loading-track > span {
+  .page-transition {
     animation: none;
-  }
-
-  .loading-screen {
-    transition-duration: 0s;
   }
 }
 

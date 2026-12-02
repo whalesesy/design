@@ -186,17 +186,6 @@
 .testimonial-controls{display:flex;justify-content:flex-end;gap:10px}
 .testimonial-controls button{width:42px;height:42px;border:1px solid #6E6A63;background:transparent;color:#F6F4F0;display:grid;place-items:center;cursor:pointer;transition:background .2s}
 .testimonial-controls button:hover{background:#705A43;border-color:#705A43}
-.loading-screen{position:fixed;inset:0;z-index:100;background:#1C1B19;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#F6F4F0;transition:opacity .2s ease-out,visibility 0s linear .2s}
-.loading-screen-hidden{opacity:0;visibility:hidden;pointer-events:none}
-.loading-mark{width:58px;height:58px;border:1px solid #b69a7c;display:grid;place-items:center;color:#d7c3a9;font:400 37px 'Playfair Display'}
-.loading-screen:not(.loading-screen-hidden) .loading-mark{animation:loading-mark-enter .3s ease-out both}
-.loading-wordmark{margin-top:16px;font-size:12px;font-weight:600;letter-spacing:3px;text-align:center}
-.loading-wordmark small{display:block;font-size:7px;font-weight:400;letter-spacing:2.5px;margin-top:5px}
-.loading-track{width:112px;height:1px;background:#ffffff35;margin-top:27px;overflow:hidden}
-.loading-track span{height:100%;display:block;transform-origin:left;background:#c8ad8d}
-.loading-screen:not(.loading-screen-hidden) .loading-track span{animation:loading-progress .35s ease-in-out both}
-@keyframes loading-mark-enter{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
-@keyframes loading-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .back-to-top{position:fixed;z-index:8;right:26px;bottom:84px;width:43px;height:43px;display:grid;place-items:center;background:#F6F4F0;color:#6E6A63;border:1px solid #D8D3C8;cursor:pointer}
 .back-to-top:hover{background:#705A43;color:#fff;border-color:#705A43}
 .process-more{margin-top:28px;color:#705A43}
@@ -281,7 +270,6 @@
   .testimonial-content{grid-column:1/-1;grid-row:2}
   .testimonial-controls{grid-column:2;grid-row:1}
   .testimonial-content blockquote{font-size:29px}
-  .loading-mark{width:52px;height:52px}
   .back-to-top{right:13px;bottom:70px;width:40px;height:40px}
 }
 

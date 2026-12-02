@@ -213,14 +213,6 @@ function Privacy(){
   </>
 }
 
-function LoadingScreen({ visible }: { visible: boolean }) {
-  return <div className={visible ? 'loading-screen' : 'loading-screen loading-screen-hidden'} aria-label="Loading Kemy Interior Studio" role="status" aria-hidden={!visible}>
-    <span className="loading-mark">K</span>
-    <span className="loading-wordmark">KEMY <small>INTERIOR STUDIO</small></span>
-    <span className="loading-track"><span/></span>
-  </div>
-}
-
 function BackToTop() {
   const [visible, setVisible] = useState(false)
   useEffect(() => {
@@ -277,11 +269,6 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
 
 function App(){
   const location=useLocation()
-  const [loading, setLoading] = useState(true)
-  useEffect(() => {
-    const timer = window.setTimeout(() => setLoading(false), 250)
-    return () => window.clearTimeout(timer)
-  }, [])
   useEffect(() => {
     const projectSlug = location.pathname.startsWith('/portfolio/')
       ? location.pathname.slice('/portfolio/'.length)
@@ -309,7 +296,6 @@ function App(){
     return () => window.cancelAnimationFrame(frame)
   }, [location.hash, location.pathname])
   return <LazyMotion features={loadMotionFeatures}><MotionConfig reducedMotion="user"><>
-    <LoadingScreen visible={loading}/>
     <Header/>
     <main key={location.pathname} className="page-transition">
       <Suspense fallback={<div className="route-loading" role="status">Loading page…</div>}>
