@@ -130,6 +130,12 @@ body {
   content: '';
 }
 
+.hero::before {
+  background:
+    linear-gradient(90deg, rgba(28, 27, 25, .66) 0%, rgba(28, 27, 25, .42) 48%, rgba(28, 27, 25, .12) 100%),
+    linear-gradient(0deg, rgba(28, 27, 25, .2), transparent 34%);
+}
+
 .hero-content,
 .quote-section > :not(.quote-background),
 .project-detail-hero > div {
@@ -273,6 +279,16 @@ body {
 
   .loading-screen {
     transition-duration: 0s;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero::before {
+    background: linear-gradient(90deg, rgba(28, 27, 25, .62), rgba(28, 27, 25, .46));
+  }
+
+  .hero-background > img {
+    object-position: 76% center;
   }
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 type StudioImageProps = {
   src: string
@@ -11,6 +11,7 @@ type StudioImageProps = {
 }
 
 const imageWidths = [480, 768, 960, 1024, 1440, 1920]
+type ImageLoadStatus = 'loading' | 'loaded' | 'failed'
 
 function getSizedSource(src: string, width: number) {
   try {
@@ -34,13 +35,13 @@ export default function StudioImage({
   sizes = '(max-width: 700px) 100vw, 50vw',
   priority = false
 }: StudioImageProps) {
-  const [loaded, setLoaded] = useState(false)
-  const [failed, setFailed] = useState(false)
-
-  useEffect(() => {
-    setLoaded(false)
-    setFailed(false)
-  }, [src])
+  const [imageState, setImageState] = useState<{ src: string; status: ImageLoadStatus }>({
+    src,
+    status: 'loading'
+  })
+  const imageStatus = imageState.src === src ? imageState.status : 'loading'
+  const loaded = imageStatus === 'loaded'
+  const failed = imageStatus === 'failed'
 
   const localImageMatch = src.match(/^(.*)-\d+\.webp$/)
   const responsiveSource = localImageMatch
@@ -66,8 +67,8 @@ export default function StudioImage({
           {...priorityAttributes}
           decoding="async"
           alt={alt}
-          onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
+          onLoad={() => setImageState({ src, status: 'loaded' })}
+          onError={() => setImageState({ src, status: 'failed' })}
         />}
   </span>
 }
